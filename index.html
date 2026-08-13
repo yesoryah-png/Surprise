@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Little Secret</title><link rel="stylesheet" href="/style.css"></head><body>
+<section id="passwordScreen" class="screen"><div class="mirror-card"><div class="rose">🌹</div><p class="small-title">A LITTLE SECRET</p><h1>For You</h1><p class="subtitle">A Little Something for Saji ❤️</p><p class="mirror-hint">Unforgettable</p><div class="input-row"><input id="passwordInput" type="password" placeholder="Password" autocomplete="off"><button id="unlockButton">Unlock</button></div><p id="errorMessage"></p></div></section>
+<script>
+const i=document.getElementById("passwordInput"),b=document.getElementById("unlockButton"),e=document.getElementById("errorMessage");
+async function unlock(){e.textContent="";b.disabled=true;try{const r=await fetch("/unlock",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:i.value})});if(r.ok){location.href="/proposal";return}e.textContent="Not quite... try again ❤️";i.value=""}catch(x){e.textContent="Something went wrong. Please try again."}b.disabled=false}
+b.onclick=unlock;i.onkeydown=x=>{if(x.key==="Enter")unlock()};
+</script></body></html>
